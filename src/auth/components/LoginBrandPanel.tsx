@@ -1,37 +1,58 @@
+import { CheckCircle2, FileText, Ticket } from "lucide-react";
 import { Logo } from "../../components/icons/Logo";
+
+const FEATURES = [
+  {
+    icon: Ticket,
+    title: "Historial de reservas",
+    description: "Consulta tus vuelos y códigos de reserva desde un solo lugar",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Check-in y asientos",
+    description: "Elige tu ubicación en cabina y descarga tu pase de abordar",
+  },
+  {
+    icon: FileText,
+    title: "Datos de pasajero",
+    description: "Mantén tu información lista para reservar más rápido",
+  },
+];
 
 export const LoginBrandPanel = () => {
   return (
-    <div className="hidden min-h-[520px] flex-col justify-between rounded-l-2xl bg-[#071c33]/95 p-10 text-white lg:flex">
+    <div className="hidden min-h-[540px] flex-col justify-between bg-navy p-10 text-white lg:flex">
       <Logo />
 
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.45em] text-yellow-400">
-          Falcon Airways
-        </p>
-        <h1 className="mt-4 text-4xl font-bold leading-tight">
-          Gestiona tus viajes con una experiencia más clara.
-        </h1>
-        <p className="mt-5 max-w-md text-base leading-7 text-slate-300">
-          Accede a tu cuenta para consultar vuelos, administrar reservas y
-          continuar con tus operaciones.
+        <p className="text-xs font-medium text-accent">Falcon Airlines</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.02em] leading-tight text-white">
+          Gestiona tus vuelos desde una sola cuenta
+        </h2>
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
+          Revisa itinerarios, realiza tu check-in digital y accede a tus pases
+          de abordar cuando los necesites
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 text-sm">
-        <div className="rounded-lg border border-white/10 bg-white/6 p-4">
-          <p className="text-2xl font-bold text-yellow-400">24/7</p>
-          <p className="mt-1 text-slate-300">Soporte</p>
-        </div>
-        <div className="rounded-lg border border-white/10 bg-white/6 p-4">
-          <p className="text-2xl font-bold text-yellow-400">+120</p>
-          <p className="mt-1 text-slate-300">Rutas</p>
-        </div>
-        <div className="rounded-lg border border-white/10 bg-white/6 p-4">
-          <p className="text-2xl font-bold text-yellow-400">100%</p>
-          <p className="mt-1 text-slate-300">Online</p>
-        </div>
-      </div>
+      <ul className="space-y-4 border-t border-white/10 pt-6">
+        {FEATURES.map((item) => {
+          const Icon = item.icon;
+          return (
+            <li key={item.title} className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/8 text-accent">
+                <Icon className="h-4 w-4" strokeWidth={1.5} />
+              </span>
+              <div>
+                <p className="text-sm font-medium text-white">{item.title}</p>
+                <p className="text-xs text-slate-300 mt-0.5">
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };

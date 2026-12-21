@@ -1,13 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import bgImage from "../../../assets/backgrounds/sky-background.png";
-
 import { SearchBar } from "../search/SearchBar.tsx";
-
 import type { FlightSearchParams } from "../../../types/flight.ts";
 import type { AirportSearchOption } from "../../../types/airportSearch.ts";
-
 import {
   getAvailableDestinations,
   getAvailableOrigins,
@@ -22,24 +18,22 @@ export const HeroSection = () => {
     date: "",
     status: "",
   });
-
   const [origins, setOrigins] = useState<AirportSearchOption[]>([]);
-
   const [destinations, setDestinations] = useState<AirportSearchOption[]>([]);
-
   const [originInput, setOriginInput] = useState("");
-
   const [destinationInput, setDestinationInput] = useState("");
 
-  const loadOrigins = async () => {
-    try {
-      const data = await getAvailableOrigins();
-
-      setOrigins(data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  useEffect(() => {
+    const loadOrigins = async () => {
+      try {
+        const data = await getAvailableOrigins();
+        setOrigins(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    loadOrigins();
+  }, []);
 
   const loadDestinations = async (originCode: string) => {
     try {
@@ -52,40 +46,33 @@ export const HeroSection = () => {
     }
   };
 
-  useEffect(() => {
-    loadOrigins();
-  }, []);
-
   return (
-    <section className="relative z-10 w-full h-[450px] md:h-[550px] lg:h-[650px] overflow-visible">
+    <section className="relative z-10 w-full min-h-[520px] sm:min-h-[560px] lg:min-h-[600px] flex items-center bg-navy overflow-visible">
       {/* Background image */}
       <img
         src={bgImage}
-        alt="Sky background"
+        alt="Vista desde ventanilla sobre las nubes"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
 
-      {/* Overlay oscuro */}
-      <div className="absolute inset-0 bg-black/50"></div>
-
-      {/* Fade inferior suave */}
-      <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-b from-transparent via-white/50 to-white/99"></div>
+      {/* Calm dark scrim for reliable text contrast */}
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/75 via-navy/55 to-navy-deep/80" />
 
       {/* Content */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 gap-8">
-        <div>
-          <h1 className="text-8xl font-bold text-white">
-            Vuela sin <span className="text-yellow-400">limites</span>
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 flex flex-col items-center text-center gap-8 sm:gap-10 animate-falcon-enter">
+        <div className="max-w-3xl">
+          <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold tracking-[-0.025em] leading-[1.06] text-white">
+            Vuela sin <span className="text-accent">límites</span>
           </h1>
 
-          <p className="mt-4 text-gray-200 mx-auto text-lg">
-            Más que un vuelo, un viaje. Eleva tus expectativas con nuestra
-            experiencia de vuelo sin igual.
+          <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-xl mx-auto leading-relaxed">
+            Busca rutas directas, reserva tu vuelo y realiza tu check-in digital
+            con pase de abordar en minutos
           </p>
         </div>
 
         {/* Search bar */}
-        <div className="w-full max-w-4xl mt-6">
+        <div className="w-full max-w-4xl">
           <SearchBar
             filters={filters}
             origins={origins}
@@ -100,9 +87,7 @@ export const HeroSection = () => {
               const cleanFilters: Record<string, string> = Object.fromEntries(
                 Object.entries(filters).filter(([, value]) => value !== ""),
               );
-
               const params = new URLSearchParams(cleanFilters).toString();
-
               navigate(`/flights?${params}`);
             }}
           />

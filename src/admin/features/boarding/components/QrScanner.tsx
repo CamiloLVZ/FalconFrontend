@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Html5Qrcode } from "html5-qrcode";
+import { ScanLine } from "lucide-react";
 
 interface QrScannerProps {
   onScan: (token: string) => void;
@@ -90,23 +91,37 @@ export const QrScanner = ({ onScan, onError }: QrScannerProps) => {
   return (
     <div className="space-y-4">
       {errorMsg && (
-        <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm">
+        <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg text-sm">
           {errorMsg}
         </div>
       )}
 
-      <div
-        id={QR_ELEMENT_ID}
-        className="bg-black rounded-lg overflow-hidden mx-auto"
-        style={{ maxWidth: 400, minHeight: isScanning ? 300 : 100 }}
-      />
+      <div className="relative mx-auto max-w-[400px] rounded-xl overflow-hidden border border-dashed border-slate-300 bg-canvas">
+        <div
+          id={QR_ELEMENT_ID}
+          className="w-full"
+          style={{ minHeight: isScanning ? 300 : 180 }}
+        />
+
+        {!isScanning && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-ink-muted px-4 text-center">
+            <ScanLine className="w-8 h-8" strokeWidth={1.5} />
+            <p className="text-sm text-ink-secondary">
+              Cámara en reposo
+            </p>
+            <p className="text-xs text-ink-muted">
+              Pulsa el botón para iniciar el lector QR
+            </p>
+          </div>
+        )}
+      </div>
 
       <div className="flex justify-center gap-3">
         {!isScanning ? (
           <button
             type="button"
             onClick={startScanner}
-            className="px-6 py-2 bg-primary hover:bg-primary/90 text-white rounded-md font-medium"
+            className="min-h-11 px-6 bg-navy hover:bg-navy-raised text-white rounded-lg text-sm font-medium transition-colors cursor-pointer"
           >
             Escanear QR
           </button>
@@ -114,9 +129,9 @@ export const QrScanner = ({ onScan, onError }: QrScannerProps) => {
           <button
             type="button"
             onClick={stopScanner}
-            className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md font-medium"
+            className="min-h-11 px-6 bg-negative hover:bg-red-700 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer"
           >
-            Detener Cámara
+            Detener cámara
           </button>
         )}
       </div>

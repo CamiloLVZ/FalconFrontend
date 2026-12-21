@@ -1,49 +1,94 @@
+import { Link } from "react-router-dom";
 import { Logo } from "../icons/Logo.tsx";
 
 export const Footer = () => {
   return (
-    <footer className="bg-gray-950 text-gray-300">
-      <div className="max-w-6xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-4">
-        {/* Logo + description */}
-        <div className="flex flex-col items-center justify-center">
-          <Logo />
-          <p className="text-sm text-gray-400">Más que un vuelo</p>
+    <footer className="bg-navy-deep text-slate-300 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col items-start gap-3">
+          <div className="text-white">
+            <Logo compact />
+          </div>
+          <p className="text-sm text-slate-400 max-w-xs leading-relaxed">
+            Reserva, check-in digital y gestión de vuelos en un solo lugar
+          </p>
         </div>
 
-        {/* Company */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Company</h4>
-          <ul className="space-y-2 text-sm">
-            <li className="hover:text-white cursor-pointer">About</li>
-            <li className="hover:text-white cursor-pointer">Careers</li>
-            <li className="hover:text-white cursor-pointer">News</li>
+          <h3 className="text-sm font-medium text-white mb-4">Vuelos</h3>
+          <ul className="space-y-1 text-sm">
+            <li>
+              <Link
+                to="/"
+                className="inline-flex items-center min-h-11 sm:min-h-9 text-slate-400 hover:text-white transition-colors"
+              >
+                Buscar vuelos
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/manage"
+                className="inline-flex items-center min-h-11 sm:min-h-9 text-slate-400 hover:text-white transition-colors"
+              >
+                Gestionar reserva
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/check-in"
+                className="inline-flex items-center min-h-11 sm:min-h-9 text-slate-400 hover:text-white transition-colors"
+              >
+                Check-in online
+              </Link>
+            </li>
           </ul>
         </div>
 
-        {/* Support */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Support</h4>
-          <ul className="space-y-2 text-sm">
-            <li className="hover:text-white cursor-pointer">Help Center</li>
-            <li className="hover:text-white cursor-pointer">Contact</li>
-            <li className="hover:text-white cursor-pointer">Flight status</li>
+          <h3 className="text-sm font-medium text-white mb-4">Servicios</h3>
+          <ul className="space-y-1 text-sm">
+            <li>
+              <Link
+                to="/boarding"
+                className="inline-flex items-center min-h-11 sm:min-h-9 text-slate-400 hover:text-white transition-colors"
+              >
+                Abordaje QR
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/profile"
+                className="inline-flex items-center min-h-11 sm:min-h-9 text-slate-400 hover:text-white transition-colors"
+              >
+                Mi cuenta
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/login"
+                className="inline-flex items-center min-h-11 sm:min-h-9 text-slate-400 hover:text-white transition-colors"
+              >
+                Iniciar sesión
+              </Link>
+            </li>
           </ul>
         </div>
 
-        {/* Legal */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Legal</h4>
-          <ul className="space-y-2 text-sm">
-            <li className="hover:text-white cursor-pointer">Terms</li>
-            <li className="hover:text-white cursor-pointer">Privacy</li>
-            <li className="hover:text-white cursor-pointer">Cookies</li>
+          <h3 className="text-sm font-medium text-white mb-4">Información</h3>
+          <ul className="space-y-2.5 text-sm text-slate-400">
+            <li>Operación nacional e internacional</li>
+            <li>Atención digital para pasajeros</li>
+            <li>Términos y privacidad</li>
           </ul>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-gray-800 text-center text-sm py-4 text-gray-500">
-        © {new Date().getFullYear()} Falcon Airways. All rights reserved.
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} Falcon Airlines</p>
+          <p>Todos los derechos reservados</p>
+        </div>
       </div>
     </footer>
   );

@@ -21,7 +21,6 @@ export const AirportSelect = ({
   onInputChange,
 }: Props) => {
   const [showDropdown, setShowDropdown] = useState(false);
-
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const filteredOptions = options.filter(
@@ -42,7 +41,6 @@ export const AirportSelect = ({
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
@@ -51,9 +49,11 @@ export const AirportSelect = ({
   return (
     <div
       ref={dropdownRef}
-      className="relative flex items-center justify-between px-4 my-3 w-full"
+      className="relative flex items-center gap-2.5 px-3 min-h-12 w-full"
     >
-      {icon}
+      <span className="shrink-0 text-ink-muted flex items-center justify-center">
+        {icon}
+      </span>
 
       <input
         type="text"
@@ -63,7 +63,7 @@ export const AirportSelect = ({
             : "search-bar-destination-input"
         }
         placeholder={placeholder}
-        className="focus:outline-none border-0 rounded-lg px-3 w-full bg-transparent disabled:cursor-not-allowed font-semibold"
+        className="w-full min-h-11 bg-transparent border-0 text-sm sm:text-[15px] font-medium text-ink placeholder:text-ink-muted placeholder:font-normal focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
         value={value}
         disabled={disabled}
         onChange={(e) => onInputChange(e.target.value)}
@@ -75,7 +75,7 @@ export const AirportSelect = ({
       />
 
       {showDropdown && (
-        <div className="absolute top-full left-0 mt-2 w-full bg-white border border-gray-300 rounded-xl shadow-lg z-50 max-h-60 overflow-y-auto">
+        <div className="absolute top-full left-0 mt-2 w-full min-w-[240px] bg-surface border border-slate-200 rounded-xl shadow-[0_8px_24px_rgba(11,28,44,0.12)] z-50 max-h-60 overflow-y-auto text-left">
           {filteredOptions.length > 0 ? (
             filteredOptions.map((airport) => (
               <button
@@ -86,17 +86,23 @@ export const AirportSelect = ({
                   onSelect(airport);
                   setShowDropdown(false);
                 }}
-                className="w-full text-left px-4 py-3 hover:bg-gray-100 cursor-pointer"
+                className="w-full min-h-11 text-left px-4 py-2.5 hover:bg-surface-raised transition-colors cursor-pointer flex items-center justify-between gap-3 border-b border-slate-100 last:border-b-0"
               >
-                <p className="font-semibold">
-                  {airport.city} ({airport.iataCode})
-                </p>
-
-                <p className="text-sm text-gray-500">{airport.name}</p>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-ink truncate">
+                    {airport.city}
+                  </p>
+                  <p className="text-xs text-ink-muted truncate">
+                    {airport.name}
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-medium text-ink-secondary bg-surface-raised px-2 py-1 rounded shrink-0">
+                  {airport.iataCode}
+                </span>
               </button>
             ))
           ) : (
-            <p className="text-sm text-gray-400 text-center px-4 py-3">
+            <p className="text-sm text-ink-muted text-center px-4 py-4">
               Sin resultados
             </p>
           )}

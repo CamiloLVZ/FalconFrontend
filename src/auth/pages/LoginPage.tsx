@@ -85,7 +85,7 @@ export const LoginPage = () => {
         navigate(destination, { replace: true });
       } catch {
         setRegisterSuccess(
-          "¡Registro exitoso! Tu cuenta ha sido creada. Inicia sesión para continuar.",
+          "Tu cuenta fue creada. Inicia sesión para continuar.",
         );
         setMode("login");
       }
@@ -110,29 +110,28 @@ export const LoginPage = () => {
   };
 
   return (
-    <section className="relative min-h-[calc(100vh-80px)] overflow-hidden bg-[#071c33] px-4 py-12 sm:px-6 lg:px-8">
+    <section className="relative flex-1 flex items-center bg-navy-deep px-4 py-10 sm:px-6 lg:px-8 overflow-hidden">
       <img
         src={bgImage}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover opacity-35"
       />
-      <div className="absolute inset-0 bg-[#071c33]/70" />
-      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-white/95" />
+      <div className="absolute inset-0 bg-navy-deep/70" />
 
-      <div className="relative z-10 mx-auto grid max-w-6xl overflow-hidden rounded-2xl bg-white shadow-2xl lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_16px_40px_rgba(7,19,30,0.35)] lg:grid-cols-[1.05fr_0.95fr]">
         <LoginBrandPanel />
 
-        <div className="flex min-h-[520px] flex-col justify-center px-6 py-10 sm:px-10 lg:px-12">
+        <div className="flex min-h-[500px] flex-col justify-center px-6 py-8 sm:px-10 lg:px-12">
           {/* Mode Navigation Tabs */}
-          <div className="mb-6 flex border-b border-slate-200">
+          <div className="mb-6 flex border-b border-slate-200 gap-6">
             <button
               type="button"
               data-testid="login-tab-button"
               onClick={() => switchMode("login")}
-              className={`pb-3 text-sm font-semibold transition-colors border-b-2 cursor-pointer ${
+              className={`min-h-11 pb-2.5 text-sm font-medium transition-colors border-b-2 cursor-pointer ${
                 mode === "login"
-                  ? "border-yellow-500 text-[#071c33]"
-                  : "border-transparent text-slate-400 hover:text-slate-600"
+                  ? "border-accent text-navy"
+                  : "border-transparent text-ink-muted hover:text-ink"
               }`}
             >
               Iniciar sesión
@@ -141,10 +140,10 @@ export const LoginPage = () => {
               type="button"
               data-testid="register-tab-button"
               onClick={() => switchMode("register")}
-              className={`ml-6 pb-3 text-sm font-semibold transition-colors border-b-2 cursor-pointer ${
+              className={`min-h-11 pb-2.5 text-sm font-medium transition-colors border-b-2 cursor-pointer ${
                 mode === "register"
-                  ? "border-yellow-500 text-[#071c33]"
-                  : "border-transparent text-slate-400 hover:text-slate-600"
+                  ? "border-accent text-navy"
+                  : "border-transparent text-ink-muted hover:text-ink"
               }`}
             >
               Registrarse
@@ -152,19 +151,17 @@ export const LoginPage = () => {
           </div>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.35em] text-yellow-500">
-              Acceso seguro
-            </p>
-            <h2
-              className="mt-3 text-3xl font-bold text-[#071c33]"
+            <p className="text-xs font-medium text-ink-muted">Acceso a cuenta</p>
+            <h1
+              className="mt-1.5 text-2xl font-semibold tracking-[-0.015em] text-ink"
               data-testid={mode === "login" ? "login-title" : "register-title"}
             >
-              {mode === "login" ? "Bienvenido de nuevo" : "Crear una cuenta"}
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-500">
+              {mode === "login" ? "Iniciar sesión" : "Crear una cuenta"}
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
               {mode === "login"
-                ? "Ingresa con tus credenciales para continuar en Falcon Airways."
-                : "Crea tu cuenta para reservar vuelos y gestionar tus viajes en Falcon Airways."}
+                ? "Ingresa tus credenciales para acceder a Falcon Airlines"
+                : "Regístrate para reservar vuelos y administrar tus viajes"}
             </p>
           </div>
 
@@ -175,13 +172,13 @@ export const LoginPage = () => {
                 isSubmitting={isSubmitting}
                 onSubmit={handleLoginSubmit}
               />
-              <p className="mt-6 text-center text-sm text-slate-500">
+              <p className="mt-6 text-center text-sm text-ink-secondary">
                 ¿No tienes una cuenta?{" "}
                 <button
                   type="button"
                   data-testid="switch-to-register-button"
                   onClick={() => switchMode("register")}
-                  className="font-semibold text-[#071c33] hover:text-yellow-600 underline cursor-pointer"
+                  className="font-medium text-navy hover:underline cursor-pointer min-h-9"
                 >
                   Regístrate aquí
                 </button>
@@ -195,13 +192,13 @@ export const LoginPage = () => {
                 isSubmitting={isSubmitting}
                 onSubmit={handleRegisterSubmit}
               />
-              <p className="mt-6 text-center text-sm text-slate-500">
+              <p className="mt-6 text-center text-sm text-ink-secondary">
                 ¿Ya tienes una cuenta?{" "}
                 <button
                   type="button"
                   data-testid="switch-to-login-button"
                   onClick={() => switchMode("login")}
-                  className="font-semibold text-[#071c33] hover:text-yellow-600 underline cursor-pointer"
+                  className="font-medium text-navy hover:underline cursor-pointer min-h-9"
                 >
                   Inicia sesión aquí
                 </button>

@@ -1,8 +1,6 @@
+import { Plane } from "lucide-react";
 import type { Flight } from "../../../types/flight.ts";
 import { formatDuration, getArrivalTime } from "../../../utils/date-times.ts";
-import { AirplaneIcon } from "../../icons/AirplaneIcon.tsx";
-import { AirplaneDepartureIcon } from "../../icons/AirplaneDepartureIcon.tsx";
-import { AirplaneArrivalIcon } from "../../icons/AirplaneArrivalIcon.tsx";
 
 interface Props {
   flight: Flight;
@@ -21,59 +19,66 @@ export const FlightCard = ({ flight, onBook }: Props) => {
   };
 
   return (
-    <div
-      className="bg-white rounded-xl p-5 shadow-sm border hover:shadow-md transition"
+    <article
+      className="bg-surface rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-slate-300 transition-colors"
       data-testid="flight-card"
     >
-      <div className="flex items-center justify-between">
-        {/* Departure */}
-        <div className="text-center min-w-[60px]">
-          <div className="flex justify-center mb-1 text-gray-400">
-            <AirplaneDepartureIcon />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        {/* Route signature */}
+        <div className="flex-1 flex items-center justify-between gap-3 sm:gap-6 min-w-0">
+          {/* Departure */}
+          <div className="text-left min-w-[64px] shrink-0">
+            <p className="text-xl sm:text-2xl font-semibold text-ink tabular-nums leading-none">
+              {departureTime}
+            </p>
+            <p className="mt-1.5 font-mono text-sm font-medium text-ink-secondary">
+              {flight.origin}
+            </p>
           </div>
-          <p className="text-xl font-semibold">{departureTime}</p>
-          <p className="text-base text-gray-800 bold">{flight.origin}</p>
+
+          {/* Signature horizontal route line */}
+          <div className="flex-1 min-w-[96px] text-center">
+            <p className="font-mono text-xs text-ink-muted tabular-nums mb-1.5">
+              {formatDuration(flight.durationMinutes)}
+            </p>
+
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-navy shrink-0" />
+              <div className="h-px bg-slate-300 flex-1" />
+              <Plane
+                className="w-4 h-4 text-ink-secondary shrink-0"
+                strokeWidth={1.5}
+              />
+              <div className="h-px bg-slate-300 flex-1" />
+              <span className="w-1.5 h-1.5 rounded-full border border-navy bg-surface shrink-0" />
+            </div>
+
+            <p className="text-xs text-ink-muted mt-1.5">Directo</p>
+          </div>
+
+          {/* Arrival */}
+          <div className="text-right min-w-[64px] shrink-0">
+            <p className="text-xl sm:text-2xl font-semibold text-ink tabular-nums leading-none">
+              {arrivalTime}
+            </p>
+            <p className="mt-1.5 font-mono text-sm font-medium text-ink-secondary">
+              {flight.destination}
+            </p>
+          </div>
         </div>
 
-        {/* Middle */}
-        <div className="flex-1 mx-6 text-center">
-          <p className="text-xs text-gray-700 mb-1">
-            {formatDuration(flight.durationMinutes)}
-          </p>
-
-          <div className="flex items-center">
-            <div className="h-[2px] bg-gray-300 flex-1"></div>
-
-            <span className="mx-2 rotate-45">
-              <AirplaneIcon />
-            </span>
-
-            <div className="h-[2px] bg-gray-300 flex-1"></div>
-          </div>
-
-          <p className="text-xs text-gray-700 mt-1">Directo</p>
-        </div>
-
-        {/* Arrival */}
-        <div className="text-center min-w-[60px]">
-          <div className="flex justify-center mb-1 text-gray-400">
-            <AirplaneArrivalIcon />
-          </div>
-          <p className="text-xl font-semibold">{arrivalTime}</p>
-          <p className="text-base text-gray-800 bold">{flight.destination}</p>
+        {/* Action */}
+        <div className="pt-4 border-t border-slate-100 sm:pt-0 sm:border-t-0 sm:border-l sm:border-slate-200 sm:pl-6 flex justify-end shrink-0">
+          <button
+            type="button"
+            data-testid="flight-card-book-button"
+            onClick={handleBook}
+            className="w-full sm:w-auto min-h-11 px-6 bg-accent text-navy rounded-lg font-medium text-sm hover:bg-accent-hover active:scale-[0.98] transition-colors cursor-pointer"
+          >
+            Reservar
+          </button>
         </div>
       </div>
-
-      <div className="flex justify-end mt-3 pt-3 border-t border-gray-100">
-        <button
-          type="button"
-          data-testid="flight-card-book-button"
-          onClick={handleBook}
-          className="px-5 py-2 bg-yellow-400 text-black rounded-xl font-semibold text-sm hover:bg-yellow-300 transition cursor-pointer"
-        >
-          Reservar
-        </button>
-      </div>
-    </div>
+    </article>
   );
 };
