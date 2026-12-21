@@ -202,7 +202,7 @@ export const ManageReservationPage = () => {
     );
 
     return (
-      <div className="flex flex-col items-center bg-blue-50 min-h-screen px-4 py-10">
+      <div className="flex-1 flex flex-col items-center bg-canvas px-4 py-10 sm:py-14">
         <div className="w-full max-w-2xl">
           <div className="flex items-center justify-between mb-6">
             <h1
@@ -413,7 +413,7 @@ export const ManageReservationPage = () => {
   }
 
   return (
-    <div className="flex flex-col items-center bg-blue-50 min-h-screen px-4 py-10">
+    <div className="flex-1 flex flex-col items-center bg-canvas px-4 py-10 sm:py-14">
       <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold" data-testid="manage-title">

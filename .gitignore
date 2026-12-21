@@ -46,3 +46,7 @@ coverage/
 *.njsproj
 *.sln
 *.sw?
+
+.agents/*
+*.md
+skills-lock.json

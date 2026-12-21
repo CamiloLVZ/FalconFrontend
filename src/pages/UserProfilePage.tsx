@@ -358,15 +358,15 @@ const UserBanner = ({
 }) => (
   <div
     data-testid="user-profile-banner"
-    className="bg-gradient-to-r from-[#0B1C2C] to-[#1e3a5f] rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+    className="bg-navy rounded-2xl p-6 sm:p-8 text-white border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
   >
     <div>
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-full bg-yellow-400 text-black flex items-center justify-center font-bold text-xl">
+        <div className="w-12 h-12 rounded-xl bg-accent text-navy flex items-center justify-center font-semibold text-xl shrink-0">
           {userEmail?.[0]?.toUpperCase() || "U"}
         </div>
         <div>
-          <h1 data-testid="user-profile-name" className="text-2xl font-bold">
+          <h1 data-testid="user-profile-name" className="text-2xl font-semibold">
             {displayName}
           </h1>
           <p
@@ -379,8 +379,8 @@ const UserBanner = ({
       </div>
     </div>
 
-    <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-medium text-yellow-300">
-      <span>Rol: Pasajero Cliente</span>
+    <div className="flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200">
+      <span>Pasajero cliente</span>
     </div>
   </div>
 );

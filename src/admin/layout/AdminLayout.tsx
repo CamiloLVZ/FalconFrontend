@@ -7,15 +7,18 @@ export const AdminLayout = () => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#f7f5f6] text-[#070a10]">
-      <TopBar onMenuToggle={() => setMobileNavOpen(!mobileNavOpen)} />
-      <main className="px-5 py-8 sm:px-8 lg:pl-87.5 lg:pr-10">
-        <Sidebar
-          mobileOpen={mobileNavOpen}
-          onMobileClose={() => setMobileNavOpen(false)}
-        />
-        <Outlet />
-      </main>
+    <div className="min-h-screen flex bg-canvas text-ink">
+      <Sidebar
+        mobileOpen={mobileNavOpen}
+        onMobileClose={() => setMobileNavOpen(false)}
+      />
+
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+        <TopBar onMenuToggle={() => setMobileNavOpen((prev) => !prev)} />
+        <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8 min-w-0">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 };

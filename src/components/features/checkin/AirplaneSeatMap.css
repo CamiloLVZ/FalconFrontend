@@ -139,69 +139,66 @@
 
 /* ── Individual seat button ── */
 .seat-btn {
-  width: 40px;
-  height: 36px;
-  border-radius: 6px 6px 8px 8px;
-  border: 2px solid transparent;
-  font-size: 0.55rem;
-  font-weight: 600;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   line-height: 1.1;
-  gap: 1px;
+  gap: 2px;
 }
 
 .seat-btn .seat-label {
-  font-size: 0.6rem;
-  font-weight: 700;
+  font-size: 0.6875rem;
+  font-weight: 600;
 }
 
 .seat-btn .seat-price {
-  font-size: 0.45rem;
-  opacity: 0.8;
+  font-size: 0.6875rem;
+  opacity: 0.85;
 }
 
 /* ── Available seats ── */
 .seat-btn.available.economy {
-  background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+  background: #eff6ff;
   border-color: #93c5fd;
-  color: #1e40af;
+  color: #1e3a8a;
 }
 
 .seat-btn.available.economy:hover {
-  background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
-  border-color: #3b82f6;
-  color: #fff;
-  transform: scale(1.1);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1e3a8a;
 }
 
 .seat-btn.available.first-class {
-  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-  border-color: #fbbf24;
-  color: #92400e;
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #713f12;
 }
 
 .seat-btn.available.first-class:hover {
-  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-  border-color: #d97706;
-  color: #fff;
-  transform: scale(1.1);
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+  background: #fef08a;
+  border-color: #ca8a04;
+  color: #713f12;
 }
 
 /* ── Selected seat ── */
 .seat-btn.selected {
-  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%) !important;
+  background: #16a34a !important;
   border-color: #15803d !important;
   color: #fff !important;
-  transform: scale(1.12);
-  box-shadow: 0 2px 12px rgba(34, 197, 94, 0.5);
 }
 
 /* ── Occupied seats ── */
@@ -527,12 +524,12 @@
   }
 
   .seat-btn {
-    width: 34px;
-    height: 30px;
+    width: 38px;
+    height: 40px;
   }
 
   .seat-btn .seat-label {
-    font-size: 0.5rem;
+    font-size: 0.6875rem;
   }
 
   .seat-btn .seat-price {

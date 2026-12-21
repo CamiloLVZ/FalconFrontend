@@ -1,3 +1,4 @@
+import { AlertTriangle } from "lucide-react";
 import type { DayOfWeek } from "../types/routeTypes";
 import { DAY_LABELS, DAY_ORDER } from "../constants/routes.constants";
 
@@ -60,8 +61,9 @@ export const DaySelection = ({
       </div>
 
       {selectedDays.length === 0 && (
-        <p className="text-sm text-amber-600">
-          ⚠️ Selecciona al menos un día para operar la ruta
+        <p className="inline-flex items-center gap-1.5 text-sm text-amber-700">
+          <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+          Selecciona al menos un día para operar la ruta
         </p>
       )}
     </div>

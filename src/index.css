@@ -1,28 +1,103 @@
 @import "tailwindcss";
 
-/* Definición de color primario y utilidades de respaldo
-	Algunos componentes usan "bg-primary" / "text-primary".
-	Si Tailwind no define estas utilidades, proveemos un fallback
-	para asegurar que los botones sean visibles en el panel admin. */
-:root {
-  --color-primary: #06b6d4; /* teal-400 */
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Ink tinted neutral ramp */
+  --color-canvas: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eceff4;
+  --color-ink: #111827;
+  --color-ink-secondary: #4b5565;
+  --color-ink-muted: #647084;
+
+  /* Falcon Airlines brand */
+  --color-navy: #0b1c2c;
+  --color-navy-deep: #07131e;
+  --color-navy-raised: #142a3e;
+  --color-accent: #f5b700;
+  --color-accent-hover: #e0a800;
+  --color-accent-ink: #0b1c2c;
+
+  /* Primary action token (used by bg-primary text-white across admin & QR) */
+  --color-primary: #0b1c2c;
+  --color-primary-hover: #142a3e;
+
+  /* Semantic */
+  --color-positive: #16a34a;
+  --color-negative: #dc2626;
+  --color-warning: #d97706;
+
+  /* Hairlines */
+  --color-hairline: rgba(17, 24, 39, 0.09);
+  --color-hairline-dark: rgba(238, 240, 245, 0.1);
+
+  /* Motion */
+  --ease-falcon: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Background / Text helpers (usamos !important para sobreescribir si Tailwind
-	no generó la clase). */
+:root {
+  --color-primary: #0b1c2c;
+  --ease-falcon: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary utility fallbacks mapped to Falcon Navy (replaces legacy cyan #06b6d4) */
 .bg-primary {
-  background-color: var(--color-primary) !important;
+  background-color: var(--color-primary);
 }
 .text-primary {
-  color: var(--color-primary) !important;
+  color: var(--color-primary);
 }
-
-/* Hover variant utilizado en el proyecto (clase escapada tal como aparece en HTML) */
 .hover\:bg-primary\/90:hover {
-  background-color: rgba(6, 182, 212, 0.9) !important;
+  background-color: var(--color-primary-hover);
+}
+.focus\:ring-primary:focus {
+  box-shadow: 0 0 0 3px rgba(11, 28, 44, 0.18);
 }
 
-/* Focus ring fallback */
-.focus\:ring-primary:focus {
-  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.18) !important;
+/* Subtle single entrance animation */
+@keyframes falcon-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-falcon-enter {
+  animation: falcon-fade-rise 360ms var(--ease-falcon) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-falcon-enter {
+    animation: none;
+  }
 }

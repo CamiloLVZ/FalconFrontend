@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AlertTriangle } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { Flight } from "../types/flight";
 import type {
@@ -51,7 +52,7 @@ const BookingLoadErrorView = ({
 }) => (
   <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 px-4">
     <div className="flex items-center gap-3 bg-red-50 border border-red-200 text-red-700 rounded-xl px-6 py-4 max-w-md">
-      <span className="text-2xl flex-shrink-0">⚠️</span>
+      <AlertTriangle className="w-5 h-5 shrink-0" strokeWidth={1.5} />
       <p className="text-sm font-medium">{error}</p>
     </div>
     <button
@@ -242,7 +243,7 @@ const ConfirmFlightStep = ({
         data-testid="booking-confirm-flight-error"
         className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-4"
       >
-        <span className="text-lg shrink-0">⚠️</span>
+        <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
         <p className="text-sm font-medium">{error}</p>
       </div>
     )}
@@ -472,7 +473,7 @@ const PassengersStep = ({
         className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-4"
         data-testid="booking-passengers-error"
       >
-        <span className="text-lg shrink-0">⚠️</span>
+        <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
         <p className="text-sm font-medium">{error}</p>
       </div>
     )}
@@ -578,7 +579,7 @@ const PaymentSummaryStep = ({
 
     {error && (
       <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-4">
-        <span className="text-lg shrink-0">⚠️</span>
+        <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
         <p className="text-sm font-medium" data-testid="booking-summary-error">
           {error}
         </p>
