@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { searchFlights } from "../services/flightService";
 import {
@@ -85,7 +86,6 @@ export const FlightsPage = () => {
   const loadOrigins = async () => {
     try {
       const data = await getAvailableOrigins();
-
       setOrigins(data);
     } catch (error) {
       console.error(error);
@@ -96,11 +96,9 @@ export const FlightsPage = () => {
     try {
       const data = await getAvailableDestinations(originCode);
       setDestinations(data);
-
       return data;
     } catch (error) {
       console.error(error);
-
       return [];
     }
   };
@@ -163,9 +161,7 @@ export const FlightsPage = () => {
 
     if (!origin || !destination || !date) {
       setLoading(false);
-
       setHasSearched(false);
-
       return;
     }
 
@@ -178,7 +174,6 @@ export const FlightsPage = () => {
     }
 
     const formattedOrigin = formatAirportLabel(originAirport);
-
     setOriginInput(formattedOrigin);
 
     loadDestinations(origin).then((loadedDestinations) => {
@@ -193,7 +188,6 @@ export const FlightsPage = () => {
       }
 
       const formattedDestination = formatAirportLabel(destinationAirport);
-
       setDestinationInput(formattedDestination);
 
       handleSearch(initialFilters, {
@@ -203,105 +197,122 @@ export const FlightsPage = () => {
       });
     });
 
-    return () => { ignore = true; };
+    return () => {
+      ignore = true;
+    };
   }, [searchParams, origins]);
 
   return (
-    <div className="flex flex-col items-center bg-blue-50 px-30 pb-20 pt-15">
-      <div className="w-full max-w-4xl sticky top-16 z-20 mb-10">
-        <SearchBar
-          filters={searchFilters}
-          origins={origins}
-          destinations={destinations}
-          originInput={originInput}
-          destinationInput={destinationInput}
-          setOriginInput={setOriginInput}
-          setDestinationInput={setDestinationInput}
-          onChange={setSearchFilters}
-          loadDestinations={loadDestinations}
-          onSearch={async () => {
-            const displayData = {
-              origin: originInput,
-              destination: destinationInput,
-              date: searchFilters.date,
-            };
+    <div className="flex-1 w-full bg-canvas px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-5xl mx-auto">
+        <div className="w-full sticky top-16 z-20 mb-8 pt-2 bg-canvas">
+          <SearchBar
+            filters={searchFilters}
+            origins={origins}
+            destinations={destinations}
+            originInput={originInput}
+            destinationInput={destinationInput}
+            setOriginInput={setOriginInput}
+            setDestinationInput={setDestinationInput}
+            onChange={setSearchFilters}
+            loadDestinations={loadDestinations}
+            onSearch={async () => {
+              const displayData = {
+                origin: originInput,
+                destination: destinationInput,
+                date: searchFilters.date,
+              };
 
-            setAppliedDisplay(displayData);
+              setAppliedDisplay(displayData);
 
-            const cleanFilters: CleanFilters = Object.fromEntries(
-              Object.entries(searchFilters).filter(([, value]) => value !== ""),
-            );
+              const cleanFilters: CleanFilters = Object.fromEntries(
+                Object.entries(searchFilters).filter(([, value]) => value !== ""),
+              );
 
-            await handleSearch(cleanFilters, displayData);
+              await handleSearch(cleanFilters, displayData);
 
-            const params = new URLSearchParams(cleanFilters).toString();
+              const params = new URLSearchParams(cleanFilters).toString();
+              navigate(`/flights?${params}`);
+            }}
+          />
+        </div>
 
-            navigate(`/flights?${params}`);
-          }}
-        />
-      </div>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-ink">
+              {appliedDisplay.origin && appliedDisplay.destination
+                ? `Vuelos disponibles`
+                : "Buscar vuelos"}
+            </h1>
+            {appliedDisplay.origin && appliedDisplay.destination && (
+              <p className="text-sm text-ink-secondary mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="font-medium text-ink">
+                  {appliedDisplay.origin}
+                </span>
+                <span className="text-ink-muted">→</span>
+                <span className="font-medium text-ink">
+                  {appliedDisplay.destination}
+                </span>
+                {appliedDisplay.date && (
+                  <>
+                    <span className="text-slate-300">·</span>
+                    <span className="font-mono text-xs sm:text-sm tabular-nums text-ink-secondary">
+                      {appliedDisplay.date}
+                    </span>
+                  </>
+                )}
+              </p>
+            )}
+          </div>
 
-      <div className="mb-6 flex items-center p-5 gap-2 self-start">
-        <h1 className="text-[25px] flex gap-2">
-          <span className="font-bold">Vuelos disponibles:</span>
+          {hasSearched && appliedDisplay.date && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleShiftDate(-1)}
+                className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-10 px-3.5 rounded-lg text-sm font-medium bg-surface border border-slate-200 text-ink hover:bg-surface-raised transition-colors cursor-pointer"
+                aria-label="Día anterior"
+              >
+                <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+                Día anterior
+              </button>
+              <button
+                type="button"
+                onClick={() => handleShiftDate(1)}
+                className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-10 px-3.5 rounded-lg text-sm font-medium bg-surface border border-slate-200 text-ink hover:bg-surface-raised transition-colors cursor-pointer"
+                aria-label="Día siguiente"
+              >
+                Día siguiente
+                <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
+          )}
+        </div>
 
-          <span>
-            {appliedDisplay.origin} → {appliedDisplay.destination}
-          </span>
-        </h1>
+        {loading && <LoadingScreen />}
 
-        <p className="text-xl text-gray-400">|</p>
+        {error && <ErrorScreen messageTitle="Error" message={error} />}
 
-        <p className="text-lg text-gray-500 opacity-75">
-          {appliedDisplay.date}
-        </p>
-
-        {hasSearched && appliedDisplay.date && (
-          <div className="flex items-center gap-2 ml-4">
-            <button
-              type="button"
-              onClick={() => handleShiftDate(-1)}
-              className="px-3 py-1.5 text-sm bg-gray-200 rounded-xl hover:bg-gray-300 transition cursor-pointer font-medium"
-              aria-label="Día anterior"
-            >
-              ← Día anterior
-            </button>
-            <button
-              type="button"
-              onClick={() => handleShiftDate(1)}
-              className="px-3 py-1.5 text-sm bg-gray-200 rounded-xl hover:bg-gray-300 transition cursor-pointer font-medium"
-              aria-label="Día siguiente"
-            >
-              Día siguiente →
-            </button>
+        {!loading && !error && !hasSearched && (
+          <div className="w-full rounded-2xl border border-slate-200 bg-surface text-center px-6 py-14">
+            <p className="text-ink-secondary text-base">
+              Realiza una búsqueda para ver los vuelos disponibles
+            </p>
           </div>
         )}
-      </div>
 
-      {loading && <LoadingScreen />}
+        {!loading && !error && hasSearched && flights.length === 0 && (
+          <ErrorScreen
+            messageTitle="No se encontraron vuelos con los criterios seleccionados"
+            message="Intenta ajustar el origen, destino o fecha de búsqueda"
+          />
+        )}
 
-      {error && <ErrorScreen messageTitle="Error" message={error} />}
-
-      {!loading && !error && !hasSearched && (
-        <div className="w-full text-center py-10">
-          <p className="text-gray-500 text-lg">
-            Realiza una búsqueda para ver los vuelos disponibles
-          </p>
+        <div className="w-full flex flex-col gap-4">
+          {flights.map((flight) => (
+            <FlightCard key={flight.id} flight={flight} onBook={handleBook} />
+          ))}
         </div>
-      )}
-
-      {!loading && !error && hasSearched && flights.length === 0 && (
-        <ErrorScreen
-          messageTitle="No se encontraron vuelos con los criterios seleccionados"
-          message="Parece que no encontramos lo que buscas. Intenta ajustar tus criterios
-          de búsqueda."
-        />
-      )}
-
-      <div className="w-full flex flex-col gap-5">
-        {flights.map((flight) => (
-          <FlightCard key={flight.id} flight={flight} onBook={handleBook} />
-        ))}
       </div>
     </div>
   );

@@ -13,39 +13,41 @@ export const AccessRestrictedPage = () => {
   };
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#071c33] px-4 py-10 text-white sm:px-6 lg:px-8">
+    <section className="relative min-h-screen overflow-hidden bg-navy-deep px-4 py-10 text-white sm:px-6 lg:px-8 flex items-center justify-center">
       <img
         src={bgImage}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover opacity-30"
       />
-      <div className="absolute inset-0 bg-[#071c33]/80" />
+      <div className="absolute inset-0 bg-navy-deep/75" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col items-center justify-center text-center">
+      <div className="relative z-10 mx-auto flex max-w-lg flex-col items-center text-center">
         <Logo />
-        <div className="mt-10 rounded-2xl border border-white/10 bg-white/95 px-6 py-10 text-[#071c33] shadow-2xl sm:px-10">
+        <div className="mt-8 w-full rounded-2xl border border-slate-200 bg-surface px-6 py-8 text-ink sm:px-8">
           <p
             data-testid="access-restricted-label"
-            className="text-sm font-bold uppercase tracking-[0.35em] text-yellow-500"
+            className="text-xs font-medium text-ink-muted"
           >
             Acceso restringido
           </p>
-          <h1 className="mt-4 text-3xl font-bold">No tienes permisos</h1>
-          <p className="mt-4 max-w-xl text-slate-600">
-            Tu sesión está activa, pero tu usuario no tiene el rol ADMIN
-            requerido para entrar al panel administrativo.
+          <h1 className="mt-2 text-2xl font-semibold tracking-[-0.015em] text-ink">
+            No tienes permisos
+          </h1>
+          <p className="mt-3 text-sm text-ink-secondary leading-relaxed">
+            Tu sesión está activa, pero tu usuario no tiene el rol de
+            administrador requerido para acceder a este panel.
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               to="/"
-              className="rounded-lg bg-yellow-400 px-5 py-3 font-bold text-[#071c33] transition hover:bg-yellow-300"
+              className="inline-flex items-center justify-center min-h-11 rounded-lg bg-accent px-5 text-sm font-medium text-navy transition-colors hover:bg-accent-hover"
             >
               Volver al inicio
             </Link>
             <button
               type="button"
               onClick={handleChangeAccount}
-              className="rounded-lg border border-slate-300 px-5 py-3 font-bold text-slate-700 transition hover:bg-slate-100"
+              className="inline-flex items-center justify-center min-h-11 rounded-lg border border-slate-300 px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-raised cursor-pointer"
             >
               Cambiar de cuenta
             </button>

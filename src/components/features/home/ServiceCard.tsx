@@ -1,52 +1,77 @@
+import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface Props {
-    title: string;
-    description: string;
-    action: string;
-    dark?: boolean;
-    to?: string;
-    onClick?: () => void;
+  title: string;
+  description: string;
+  action: string;
+  icon?: ReactNode;
+  dark?: boolean;
+  to?: string;
+  onClick?: () => void;
 }
 
 export const ServiceCard = ({
-    title,
-    description,
-    action,
-    dark = false,
-    to,
-    onClick,
+  title,
+  description,
+  action,
+  icon,
+  dark = false,
+  to,
+  onClick,
 }: Props) => {
-    const cardContent = (
-        <div
-            onClick={onClick}
-            className={`rounded-2xl p-6 transition shadow-sm hover:shadow-md cursor-pointer h-full flex flex-col justify-between
-        ${dark ? "bg-blue-950 text-white hover:bg-blue-900" : "bg-gray-300 hover:bg-gray-200 text-gray-900"}
-      `}
+  const cardContent = (
+    <div
+      onClick={onClick}
+      className={`rounded-2xl p-6 sm:p-7 h-full flex flex-col justify-between gap-6 border transition-colors cursor-pointer ${
+        dark
+          ? "bg-navy text-white border-white/10 hover:bg-navy-raised"
+          : "bg-surface text-ink border-slate-200 hover:border-slate-300 hover:bg-slate-50/70"
+      }`}
+    >
+      <div>
+        {icon && (
+          <div
+            className={`w-9 h-9 rounded-lg flex items-center justify-center mb-4 ${
+              dark
+                ? "bg-white/10 text-accent"
+                : "bg-surface-raised text-ink-secondary"
+            }`}
+          >
+            {icon}
+          </div>
+        )}
+
+        <h3 className="text-lg font-semibold mb-2">{title}</h3>
+
+        <p
+          className={`text-sm leading-relaxed max-w-md ${
+            dark ? "text-slate-300" : "text-ink-secondary"
+          }`}
         >
-            <div>
-                <h3 className="text-xl font-semibold mb-3">
-                    {title}
-                </h3>
+          {description}
+        </p>
+      </div>
 
-                <p className={`text-sm mb-6 ${dark ? "text-gray-300" : "text-gray-600"}`}>
-                    {description}
-                </p>
-            </div>
+      <span
+        className={`text-sm font-medium inline-flex items-center gap-1.5 ${
+          dark ? "text-accent" : "text-navy"
+        }`}
+      >
+        {action}
+        <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+      </span>
+    </div>
+  );
 
-            <span className="text-sm font-medium hover:underline inline-flex items-center gap-1">
-                {action} →
-            </span>
-        </div>
+  if (to) {
+    return (
+      <Link to={to} className="block h-full no-underline focus-visible:rounded-2xl">
+        {cardContent}
+      </Link>
     );
+  }
 
-    if (to) {
-        return (
-            <Link to={to} className="block h-full no-underline">
-                {cardContent}
-            </Link>
-        );
-    }
-
-    return cardContent;
+  return cardContent;
 };

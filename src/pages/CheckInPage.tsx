@@ -178,7 +178,7 @@ const CheckInSuccessView = ({
   onDownload,
   onNewCheckIn,
 }: CheckInSuccessViewProps) => (
-  <div className="flex flex-col items-center bg-blue-50 min-h-screen px-4 py-10">
+  <div className="flex-1 flex flex-col items-center bg-canvas px-4 py-10 sm:py-14">
     <div className="w-full max-w-lg">
       <div
         className="bg-white rounded-2xl shadow-lg p-6 text-center"
@@ -267,7 +267,7 @@ const CheckInSeatSelectionView = ({
   onBack,
   onSeatConfirmed,
 }: CheckInSeatSelectionViewProps) => (
-  <div className="flex flex-col items-center bg-blue-50 min-h-screen px-4 py-10">
+  <div className="flex-1 flex flex-col items-center bg-canvas px-4 py-10 sm:py-14">
     <div className="w-full" style={{ maxWidth: "900px" }}>
       <button type="button" className="seat-phase-back" onClick={onBack}>
         ← Atrás
@@ -339,7 +339,7 @@ const CheckInFormView = ({
   onFieldChange,
   onSubmit,
 }: CheckInFormViewProps) => (
-  <div className="flex flex-col items-center bg-blue-50 min-h-screen px-4 py-10">
+  <div className="flex-1 flex flex-col items-center bg-canvas px-4 py-10 sm:py-14">
     <div className="w-full max-w-lg">
       <div className="text-center mb-8">
         <h1 className="text-3xl font-bold" data-testid="checkin-title">

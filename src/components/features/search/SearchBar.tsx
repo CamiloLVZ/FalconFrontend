@@ -1,6 +1,5 @@
 import type React from "react";
-import { AirplaneDepartureIcon } from "../../icons/AirplaneDepartureIcon.tsx";
-import { AirplaneArrivalIcon } from "../../icons/AirplaneArrivalIcon.tsx";
+import { PlaneLanding, PlaneTakeoff } from "lucide-react";
 import type { FlightSearchParams } from "../../../types/flight.ts";
 import type { AirportSearchOption } from "../../../types/airportSearch.ts";
 import { AirportSelect } from "./AirportSelect.tsx";
@@ -30,13 +29,10 @@ export const SearchBar = ({
   filters,
   origins,
   destinations,
-
   originInput,
   destinationInput,
-
   setOriginInput,
   setDestinationInput,
-
   onChange,
   loadDestinations,
   onSearch,
@@ -45,42 +41,38 @@ export const SearchBar = ({
     !filters.origin.trim() || !filters.destination.trim() || !filters.date;
 
   return (
-    <div className="bg-gray-50 rounded-2xl shadow-lg p-5 flex flex-col md:flex-row gap-4 items-stretch">
-      <div className="rounded-xl border border-gray-300 flex pl-1 pr-4 w-full">
-        <div className="flex-1">
+    <div className="bg-surface rounded-2xl border border-slate-200/80 shadow-[0_12px_32px_rgba(11,28,44,0.14)] p-3 sm:p-4 flex flex-col lg:flex-row gap-3 items-stretch text-left">
+      <div className="flex flex-col sm:flex-row rounded-xl border border-slate-200 bg-canvas/60 w-full lg:flex-[1.8]">
+        <div className="flex-1 min-w-0">
           <AirportSelect
             options={origins}
             value={originInput}
             placeholder="Origen"
-            icon={<AirplaneDepartureIcon />}
+            icon={<PlaneTakeoff className="w-[18px] h-[18px]" strokeWidth={1.5} />}
             onInputChange={setOriginInput}
             onSelect={async (airport) => {
               setOriginInput(`${airport.city} (${airport.iataCode})`);
-
               setDestinationInput("");
-
               onChange({
                 ...filters,
                 origin: airport.iataCode,
                 destination: "",
               });
-
               await loadDestinations(airport.iataCode);
             }}
           />
         </div>
 
-        <div className="flex-1 border-l-[0.001rem] border-gray-300">
+        <div className="flex-1 min-w-0 border-t sm:border-t-0 sm:border-l border-slate-200">
           <AirportSelect
             options={destinations}
             value={destinationInput}
             placeholder="Destino"
-            icon={<AirplaneArrivalIcon />}
+            icon={<PlaneLanding className="w-[18px] h-[18px]" strokeWidth={1.5} />}
             disabled={!filters.origin}
             onInputChange={setDestinationInput}
             onSelect={(airport) => {
               setDestinationInput(`${airport.city} (${airport.iataCode})`);
-
               onChange({
                 ...filters,
                 destination: airport.iataCode,
@@ -90,14 +82,18 @@ export const SearchBar = ({
         </div>
       </div>
 
-      <div className="flex-2 w-full">
+      <div className="w-full lg:w-48 shrink-0">
         <input
           type="date"
           aria-label="Fecha"
           data-testid="search-bar-date-input"
           min={todayLocal()}
-          onClick={(e) => e.currentTarget.showPicker()}
-          className="rounded-xl border border-gray-300 w-full px-4 py-3 cursor-pointer"
+          onClick={(e) => {
+            if (typeof e.currentTarget.showPicker === "function") {
+              e.currentTarget.showPicker();
+            }
+          }}
+          className="w-full min-h-12 px-3.5 rounded-xl border border-slate-200 bg-canvas/60 text-sm sm:text-[15px] font-medium text-ink cursor-pointer tabular-nums focus:outline-none focus:border-navy"
           value={filters.date}
           onChange={(e) =>
             onChange({
@@ -113,10 +109,10 @@ export const SearchBar = ({
         data-testid="search-bar-button"
         onClick={onSearch}
         disabled={isSearchDisabled}
-        className={`px-6 py-2 rounded-3xl font-semibold transition h-fit w-fit md:w-auto flex-1 text-[20px] ${
+        className={`min-h-12 px-6 rounded-xl text-sm sm:text-[15px] font-medium transition-colors w-full lg:w-auto shrink-0 ${
           isSearchDisabled
-            ? "bg-gray-300 text-gray-500 cursor-not-allowed opacity-60"
-            : "bg-yellow-400 text-black hover:bg-yellow-300 cursor-pointer"
+            ? "bg-surface-raised text-ink-muted cursor-not-allowed"
+            : "bg-accent text-navy hover:bg-accent-hover cursor-pointer active:scale-[0.98]"
         }`}
       >
         Buscar
