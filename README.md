@@ -37,11 +37,11 @@ The codebase mirrors the backend's **Package by Feature** philosophy rather than
 
 ## Highlights
 
-- **Server Wakeup Gate**: the backend runs on Render's free tier, which suspends after inactivity and can take a noticeable amount of time to cold-start. Instead of leaving the user with a frozen or broken UI, a dedicated gate component checks backend health and shows an informative loading state until the API is ready — a deliberate UX decision to communicate an infrastructure constraint honestly rather than hide it.
+- **Server Wakeup Gate**: a dedicated health-check gate component verifies backend readiness and displays an informative loading state during cold starts or maintenance windows, communicating infrastructure state honestly rather than leaving the user on a broken UI.
 - **JWT-based auth on the client**: token decoding and expiration handling (`jwt-decode`), with route guards restricting admin routes to authenticated admin users.
 - **QR boarding pass scanning**: camera-based QR validation (`html5-qrcode`) for the check-in/boarding flow, consuming the backend's boarding pass validation endpoint.
 - **Feature-organized admin panel**: nine independent admin domains, each isolated with its own services and types, making it straightforward to extend without touching unrelated features.
-- **CI/CD mirroring the backend's pipeline**: separate CI (lint + build) and CD (triggered on successful CI via `workflow_run`, deploying through a Vercel deploy hook) — the same two-workflow pattern used in the backend, for consistency across both repositories.
+- **Unified CI/CD with AWS OIDC**: single GitHub Actions workflow (`.github/workflows/frontend-ci-cd.yml`) running `Lint` → `Build` → `Deploy` to **Amazon S3 + CloudFront** via OIDC (zero static AWS keys), plus a backup Vercel deployment.
 
 ## Tech Stack
 
@@ -55,8 +55,10 @@ The codebase mirrors the backend's **Package by Feature** philosophy rather than
 - html5-qrcode
 - pnpm
 - ESLint
-- GitHub Actions (CI/CD)
-- Vercel (hosting)
+- GitHub Actions (CI/CD + AWS OIDC)
+- Amazon S3 & Amazon CloudFront (primary hosting & CDN)
+- Cloudflare DNS
+- Vercel (backup hosting)
 
 ## Environment Variables
 
@@ -92,24 +94,32 @@ By default, the app expects the backend API to be reachable at the URL configure
 
 ## CI/CD
 
-- **Frontend CI**: runs on every push and pull request to `main`/`develop` — installs dependencies with pnpm, lints, and builds the project.
-- **Frontend CD**: triggered automatically once CI succeeds on `main`, deploying to Vercel through a deploy hook (`VERCEL_DEPLOY_HOOK` secret).
+The project uses a unified **GitHub Actions** workflow (`.github/workflows/frontend-ci-cd.yml`):
+
+- **Lint & Build:** runs on every push and pull request to `main` / `develop` — installs dependencies with `pnpm`, runs ESLint, and builds the production bundle.
+- **Deploy (on `main`):** authenticates to AWS via **OIDC** (`aws-actions/configure-aws-credentials`), syncs the `dist/` bundle to the private **Amazon S3** bucket, invalidates the **Amazon CloudFront** cache, and triggers a backup deployment on Vercel.
+
+## Cloud Infrastructure (AWS)
+
+The production frontend and backend run on **AWS (`us-east-2`)**, with core edge, DNS, and security resources managed as Infrastructure as Code in [**falcon-infra**](https://github.com/CamiloLVZ/falcon-infra) (Terraform `>= 1.10`):
+
+- **Static Hosting & CDN (`falconbooking.org`, `www.falconbooking.org`):** Built assets are stored in a **private Amazon S3 bucket** (`falcon-booking-frontend`, all public access blocked) and served globally through **Amazon CloudFront** using Origin Access Control (OAC), an ACM TLS certificate (`TLSv1.2_2025`), and custom `403`/`404` → `/index.html` error routing for SPA client-side navigation.
+- **DNS & Backend Routing:** **Cloudflare DNS** handles root/www CNAME flattening (DNS-only) to CloudFront and delegates `api.falconbooking.org` via NS records to **Amazon Route 53**, pointing to an **EC2 `t3.micro`** instance (Caddy HTTPS + Dockerized Spring Boot) backed by a **private Amazon RDS PostgreSQL 17.7** database.
 
 ## Live Demo
 
 The application is deployed and publicly accessible, sharing a custom domain with the backend:
 
-| Service            | URL                                             |
-| ------------------ | ----------------------------------------------- |
-| Frontend           | [falconbooking.org](https://falconbooking.org)  |
-| Backend API        | api.falconbooking.org                           |
-| Backend Swagger UI | api.falconbooking.org/api/swagger-ui/index.html |
+| Service            | URL                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| Frontend           | [falconbooking.org](https://falconbooking.org) / [www.falconbooking.org](https://www.falconbooking.org) |
+| Backend API        | [api.falconbooking.org](https://api.falconbooking.org)                                                |
+| Backend Swagger UI | [api.falconbooking.org/api/swagger-ui/index.html](https://api.falconbooking.org/api/swagger-ui/index.html) |
 
-> **Note:** the backend runs on Render's free tier and may take a short while to respond on first load after a period of inactivity. The app shows a loading screen while the server wakes up — this is expected behavior, not a bug.
+## Related Repositories
 
-## Related Repository
-
-- Backend API: [github.com/CamiloLVZ/falcon-booking-api](https://github.com/CamiloLVZ/falcon-booking-api) — Java 21 / Spring Boot 3, PostgreSQL, Docker, GitHub Actions CI/CD.
+- **Backend API:** [github.com/CamiloLVZ/falcon-booking-api](https://github.com/CamiloLVZ/falcon-booking-api) — Java 21 / Spring Boot 3, PostgreSQL, Flyway, Testcontainers, Docker, GitHub Actions CI/CD.
+- **Infrastructure (IaC):** [github.com/CamiloLVZ/falcon-infra](https://github.com/CamiloLVZ/falcon-infra) — Terraform definitions for AWS S3 + CloudFront, Route 53 DNS, and EC2/RDS Security Groups.
 
 This project is for educational and portfolio purposes.
 
